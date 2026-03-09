@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+*.db
+.env
+uploads/
+*.egg-info/
+.pytest_cache/
+
+# Flutter
+flutter_frontend/.dart_tool/
+flutter_frontend/.idea/
+flutter_frontend/.packages
+flutter_frontend/build/
+flutter_frontend/ios/
+flutter_frontend/linux/
+flutter_frontend/macos/
+flutter_frontend/windows/
+flutter_frontend/test/
+flutter_frontend/.flutter-plugins
+flutter_frontend/.flutter-plugins-dependencies
+flutter_frontend/.metadata
