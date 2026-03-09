@@ -105,8 +105,8 @@ class _WorkOrdersPageState extends State<WorkOrdersPage> {
                           itemCount: _items.length,
                           itemBuilder: (context, index) {
                             final wo = _items[index];
-                            final total = wo['estimated_total'] != null
-                                ? '\$${(wo['estimated_total'] as num).toStringAsFixed(2)}'
+                            final total = wo['total_estimate'] != null
+                                ? '\$${(wo['total_estimate'] as num).toStringAsFixed(2)}'
                                 : '';
                             return Card(
                               child: ListTile(

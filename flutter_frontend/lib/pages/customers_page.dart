@@ -244,7 +244,7 @@ class _CustomerFormState extends State<_CustomerForm> {
               ]),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
-                initialValue: _hullTypeCtrl.text.isEmpty ? null : _hullTypeCtrl.text,
+                value: _hullTypeCtrl.text.isEmpty ? null : _hullTypeCtrl.text,
                 decoration: const InputDecoration(labelText: 'Hull Type'),
                 items: const [
                   DropdownMenuItem(value: 'fiberglass', child: Text('Fiberglass')),

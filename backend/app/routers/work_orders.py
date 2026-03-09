@@ -12,7 +12,16 @@ from app.auth import get_current_user
 router = APIRouter(prefix="/api/work-orders", tags=["work-orders"])
 
 
-@router.get("", response_model=list[WorkOrderOut])
+def _enrich_wo(wo: WorkOrder) -> dict:
+    """Add customer_name and boat_name to work order for API response."""
+    data = WorkOrderOut.model_validate(wo).model_dump()
+    if wo.customer:
+        data["customer_name"] = wo.customer.name
+        data["boat_name"] = wo.customer.boat_name
+    return data
+
+
+@router.get("")
 def list_work_orders(
     status: str | None = Query(None),
     user: User = Depends(get_current_user),
@@ -23,13 +32,14 @@ def list_work_orders(
     q = db.query(WorkOrder).options(
         joinedload(WorkOrder.lines),
         joinedload(WorkOrder.photos),
+        joinedload(WorkOrder.customer),
     ).filter(WorkOrder.company_id == user.company_id)
     if status:
         q = q.filter(WorkOrder.status == status)
-    return q.order_by(WorkOrder.created_at.desc()).all()
+    return [_enrich_wo(wo) for wo in q.order_by(WorkOrder.created_at.desc()).all()]
 
 
-@router.post("", response_model=WorkOrderOut, status_code=201)
+@router.post("", status_code=201)
 def create_work_order(
     payload: WorkOrderCreate,
     user: User = Depends(get_current_user),
@@ -55,10 +65,12 @@ def create_work_order(
     db.add(wo)
     db.commit()
     db.refresh(wo)
-    return wo
+    # Attach customer for enrichment
+    wo.customer = customer
+    return _enrich_wo(wo)
 
 
-@router.get("/{wo_id}", response_model=WorkOrderOut)
+@router.get("/{wo_id}")
 def get_work_order(
     wo_id: str,
     user: User = Depends(get_current_user),
@@ -67,16 +79,17 @@ def get_work_order(
     wo = db.query(WorkOrder).options(
         joinedload(WorkOrder.lines),
         joinedload(WorkOrder.photos),
+        joinedload(WorkOrder.customer),
     ).filter(
         WorkOrder.id == wo_id,
         WorkOrder.company_id == user.company_id,
     ).first()
     if not wo:
         raise HTTPException(status_code=404, detail="Work order not found")
-    return wo
+    return _enrich_wo(wo)
 
 
-@router.put("/{wo_id}", response_model=WorkOrderOut)
+@router.put("/{wo_id}")
 def update_work_order(
     wo_id: str,
     payload: WorkOrderUpdate,
@@ -86,6 +99,7 @@ def update_work_order(
     wo = db.query(WorkOrder).options(
         joinedload(WorkOrder.lines),
         joinedload(WorkOrder.photos),
+        joinedload(WorkOrder.customer),
     ).filter(
         WorkOrder.id == wo_id,
         WorkOrder.company_id == user.company_id,
@@ -99,7 +113,7 @@ def update_work_order(
 
     db.commit()
     db.refresh(wo)
-    return wo
+    return _enrich_wo(wo)
 
 
 @router.delete("/{wo_id}", status_code=204)

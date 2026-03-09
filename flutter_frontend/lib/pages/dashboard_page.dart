@@ -90,8 +90,8 @@ class _DashboardPageState extends State<DashboardPage> {
                       subtitle: Text(
                         [
                           wo['boat_name'] ?? '',
-                          if (wo['estimated_total'] != null)
-                            '\$${(wo['estimated_total'] as num).toStringAsFixed(2)}',
+                          if (wo['total_estimate'] != null)
+                            '\$${(wo['total_estimate'] as num).toStringAsFixed(2)}',
                         ].where((s) => s.isNotEmpty).join(' - '),
                         style: const TextStyle(fontSize: 14, color: Color(0xFF6B7280)),
                       ),

@@ -158,6 +158,8 @@ class WorkOrderOut(BaseModel):
     total_actual: float
     notes: Optional[str]
     created_at: datetime
+    customer_name: Optional[str] = None
+    boat_name: Optional[str] = None
     lines: list[WorkOrderLineOut] = []
     photos: list[PhotoAssessmentOut] = []
 

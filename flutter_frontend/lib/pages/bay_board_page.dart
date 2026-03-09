@@ -159,7 +159,7 @@ class _BayBoardPageState extends State<BayBoardPage> {
                                 ],
                               ),
                               const SizedBox(height: 6),
-                              Text(formatCategory(bay['bay_type'] ?? 'bay'),
+                              Text(formatCategory(bay['type'] ?? 'bay'),
                                   style: const TextStyle(
                                       fontSize: 13, color: Color(0xFF6B7280))),
                               const Spacer(),

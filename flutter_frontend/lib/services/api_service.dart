@@ -165,7 +165,7 @@ class ApiService {
   // Parts
   Future<List<dynamic>> listParts({String? search}) async =>
       List<dynamic>.from(await _request('GET', '/parts',
-          queryParams: {if (search != null && search.isNotEmpty) 'search': search}));
+          queryParams: {if (search != null && search.isNotEmpty) 'q': search}));
 
   Future<Map<String, dynamic>> createPart(Map<String, dynamic> data) async =>
       Map<String, dynamic>.from(
@@ -181,14 +181,14 @@ class ApiService {
 
   // Schedule
   Future<List<dynamic>> getCalendar({String? start, String? end}) async =>
-      List<dynamic>.from(await _request('GET', '/scheduling/calendar',
+      List<dynamic>.from(await _request('GET', '/schedule/calendar',
           queryParams: {
             if (start != null) 'start': start,
             if (end != null) 'end': end,
           }));
 
   Future<List<dynamic>> getUpcoming({int? days}) async =>
-      List<dynamic>.from(await _request('GET', '/scheduling/upcoming',
+      List<dynamic>.from(await _request('GET', '/schedule/upcoming',
           queryParams: {if (days != null) 'days': days.toString()}));
 
   // Dashboard
